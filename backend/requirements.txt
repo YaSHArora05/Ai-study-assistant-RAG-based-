@@ -1,0 +1,19 @@
+# ---- Web framework ----
+fastapi==0.115.5
+uvicorn[standard]==0.32.1
+python-multipart==0.0.17     # required by FastAPI for file uploads
+python-dotenv==1.0.1         # loads variables from .env
+
+# ---- RAG / LangChain stack ----
+langchain==0.3.9
+langchain-community==0.3.9   # PyPDFLoader, FAISS wrapper live here
+langchain-huggingface==0.1.2 # HuggingFace embeddings wrapper
+langchain-openai==0.2.10     # OpenAI LLM (optional, used if LLM_PROVIDER=openai)
+langchain-google-genai==2.0.7 # Gemini LLM (optional, used if LLM_PROVIDER=gemini)
+
+# ---- Embeddings + Vector DB ----
+sentence-transformers==3.3.1 # provides all-MiniLM-L6-v2
+faiss-cpu==1.9.0.post1          # local vector database
+
+# ---- PDF parsing ----
+pypdf==5.1.0                 # backend used by PyPDFLoader

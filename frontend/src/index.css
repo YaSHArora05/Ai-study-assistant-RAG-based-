@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Theme tokens (shadcn-style). Light = warm "paper" study desk.
+  Dark = deep slate ink. Toggling the `.dark` class on <html> flips them.
+*/
+@layer base {
+  :root {
+    --background: 40 38% 97%;       /* warm paper */
+    --foreground: 25 25% 15%;       /* dark ink   */
+
+    --card: 40 40% 99%;
+    --card-foreground: 25 25% 15%;
+
+    --primary: 28 80% 38%;          /* amber/terracotta */
+    --primary-foreground: 40 40% 98%;
+
+    --secondary: 35 30% 92%;
+    --secondary-foreground: 25 25% 20%;
+
+    --muted: 35 25% 92%;
+    --muted-foreground: 30 12% 42%;
+
+    --accent: 200 45% 90%;
+    --accent-foreground: 205 50% 25%;
+
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 33 22% 86%;
+    --input: 33 22% 86%;
+    --ring: 28 80% 38%;
+
+    --radius: 0.85rem;
+  }
+
+  .dark {
+    --background: 222 30% 9%;
+    --foreground: 40 30% 92%;
+
+    --card: 222 26% 12%;
+    --card-foreground: 40 30% 92%;
+
+    --primary: 33 90% 55%;
+    --primary-foreground: 222 40% 10%;
+
+    --secondary: 222 20% 18%;
+    --secondary-foreground: 40 30% 90%;
+
+    --muted: 222 18% 18%;
+    --muted-foreground: 40 12% 65%;
+
+    --accent: 205 45% 22%;
+    --accent-foreground: 200 60% 88%;
+
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 222 18% 22%;
+    --input: 222 18% 22%;
+    --ring: 33 90% 55%;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    /* subtle paper texture via layered radial gradients */
+    background-image: radial-gradient(
+      hsl(var(--foreground) / 0.025) 1px,
+      transparent 1px
+    );
+    background-size: 22px 22px;
+  }
+  h1, h2, h3 {
+    @apply font-display tracking-tight;
+  }
+}
+
+/* Markdown content styling used in Summary/Notes/Chat */
+@layer components {
+  .prose-study h2 {
+    @apply font-display text-xl font-semibold mt-6 mb-2 text-primary;
+  }
+  .prose-study h3 {
+    @apply font-semibold mt-4 mb-1;
+  }
+  .prose-study p {
+    @apply my-2 leading-relaxed;
+  }
+  .prose-study ul {
+    @apply list-disc pl-5 my-2 space-y-1;
+  }
+  .prose-study ol {
+    @apply list-decimal pl-5 my-2 space-y-1;
+  }
+  .prose-study strong {
+    @apply font-semibold text-foreground;
+  }
+  .prose-study code {
+    @apply bg-muted px-1.5 py-0.5 rounded text-sm;
+  }
+}
